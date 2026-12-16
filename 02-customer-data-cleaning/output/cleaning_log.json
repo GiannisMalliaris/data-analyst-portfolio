@@ -1,0 +1,52 @@
+[
+  {
+    "step": "Load CRM",
+    "detail": "935 rows · semicolon-separated · Windows-1253 Greek encoding (opens as gibberish in Excel by default)",
+    "rows": 935
+  },
+  {
+    "step": "Load e-shop",
+    "detail": "854 rows read · 3 title rows above header skipped · 2 footer/blank rows dropped",
+    "rows": 852
+  },
+  {
+    "step": "Remove test accounts",
+    "detail": "2 test/junk accounts removed (TEST1, asdf)",
+    "rows": 2
+  },
+  {
+    "step": "Load newsletter",
+    "detail": "740 rows · UTF-8",
+    "rows": 740
+  },
+  {
+    "step": "Standardise",
+    "detail": "2525 source records in one shape: emails lower-cased + trimmed, 7 phone formats -> +30 69X XXX XXXX, Greek names transliterated (ELOT 743), surname/first-name order detected, cities unified (Greek/Latin/CAPS), 8 consent spellings -> yes/no",
+    "rows": 2525
+  },
+  {
+    "step": "Repair email typos",
+    "detail": "29 emails fixed (@@, .con, .grr)",
+    "rows": 29
+  },
+  {
+    "step": "Flag invalid values",
+    "detail": "0 invalid emails, 0 invalid phones kept but flagged (not used for matching)",
+    "rows": null
+  },
+  {
+    "step": "Match duplicates",
+    "detail": "2525 records -> 1344 unique customers (matched when email OR mobile is the same; chains like CRM~E-shop~Newsletter are followed)",
+    "rows": 1344
+  },
+  {
+    "step": "Flag possible duplicates",
+    "detail": "15 pairs share name + city with no conflicting contact details -> flagged for a human to check, not merged automatically (many different people share common Greek names)",
+    "rows": 15
+  },
+  {
+    "step": "Build golden record",
+    "detail": "one row per customer: best value per field (E-shop > CRM > Newsletter), earliest 'customer since', opt-out always wins for consent (GDPR), source IDs kept for traceability",
+    "rows": 1344
+  }
+]

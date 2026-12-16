@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giannis Malliaris · Data Analyst Portfolio</title>
+<meta name="description" content="Giannis Malliaris, data analyst: Excel dashboards, data cleaning, SQL, Python web scraping and Power BI. Messy data in, clear business answers out.">
+<style>
+  :root { --navy:#1F2A44; --blue:#2F6FDE; --green:#0F9D76; --grey:#6B7280; --line:#E5E7EB; --bg:#F6F7FA; --ink:#1b1f29; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--blue); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  header { background:var(--navy); color:#fff; }
+  header .wrap { padding:60px 24px 52px; }
+  .kicker { color:#8FB3FF; font-weight:bold; letter-spacing:.12em; font-size:13px; text-transform:uppercase; }
+  header h1 { margin:6px 0 12px; font-size:44px; letter-spacing:-.01em; line-height:1.1; }
+  header .pitch { margin:0; color:#DCE3F0; font-size:20px; max-width:680px; }
+  .cta { margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; background:#fff; color:var(--navy); padding:11px 20px; border-radius:8px; font-weight:bold; text-decoration:none; font-size:15px; }
+  .btn.ghost { background:transparent; color:#fff; border:1px solid #4A5A7E; }
+  .tags { margin-top:26px; display:flex; flex-wrap:wrap; gap:8px; }
+  .tags span { border:1px solid #3B4A6B; color:#DCE3F0; border-radius:999px; padding:4px 12px; font-size:13px; }
+
+  .proof { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:-28px; }
+  .proof div { background:#fff; border-radius:12px; padding:18px 18px 16px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
+  .proof b { display:block; font-size:28px; color:var(--navy); line-height:1.1; }
+  .proof small { color:var(--grey); font-size:13px; }
+
+  section { padding:52px 0 8px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.12em; color:var(--grey); margin:0 0 18px; }
+
+  .services { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .services div { background:#fff; border-radius:12px; padding:22px; border-top:4px solid var(--blue); }
+  .services b { display:block; color:var(--navy); font-size:17px; margin-bottom:6px; }
+  .services p { margin:0; font-size:14px; color:#374151; }
+
+  .project { background:#fff; border-radius:14px; overflow:hidden; margin-bottom:28px; display:grid; grid-template-columns: 1.2fr 1fr; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .project .shot { background:#fff; border-right:1px solid var(--line); display:flex; align-items:center; justify-content:center; padding:14px; }
+  .project img { width:100%; max-height:520px; object-fit:contain; display:block; }
+  .body { padding:26px 28px 24px; }
+  .num { font-size:12px; color:var(--blue); font-weight:bold; letter-spacing:.08em; }
+  .project h3 { margin:4px 0 14px; font-size:23px; color:var(--navy); line-height:1.25; }
+  .psr { margin:0 0 16px; padding:0; list-style:none; }
+  .psr li { margin:0 0 9px; font-size:15px; color:#374151; padding-left:84px; position:relative; }
+  .psr li span { position:absolute; left:0; top:1px; font-size:11px; font-weight:bold; letter-spacing:.06em; color:var(--grey); text-transform:uppercase; }
+  .stats { display:flex; gap:22px; margin:4px 0 16px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .stats b { display:block; font-size:22px; color:var(--navy); line-height:1.15; }
+  .stats small { color:var(--grey); font-size:12px; }
+  .skills { font-size:13px; color:var(--grey); margin-bottom:14px; }
+  .links a { display:inline-block; margin-right:16px; color:var(--blue); text-decoration:none; font-weight:bold; font-size:14px; }
+  .links a:hover { text-decoration:underline; }
+  .soon { opacity:.8; }
+  .badge { display:inline-block; background:#FFF4CC; color:#7A5B00; font-size:11px; font-weight:bold; padding:2px 8px; border-radius:6px; margin-left:6px; vertical-align:middle; }
+
+  .how { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .how div { background:#fff; border-radius:12px; padding:22px; }
+  .how b { color:var(--navy); display:block; margin-bottom:6px; }
+  .how p { margin:0; font-size:14px; color:#374151; }
+
+  .contact { background:var(--navy); color:#fff; border-radius:14px; padding:34px; margin:48px 0 0; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .contact h3 { margin:0 0 4px; font-size:24px; }
+  .contact p { margin:0; color:#C9D2E3; }
+  footer { padding:28px 0 56px; color:var(--grey); font-size:13px; }
+
+  @media (max-width:800px) {
+    .project { grid-template-columns:1fr; }
+    .project .shot { border-right:0; border-bottom:1px solid var(--line); }
+    .project img { max-height:320px; }
+    .services, .how { grid-template-columns:1fr; }
+    .proof { grid-template-columns:1fr 1fr; }
+    header h1 { font-size:34px; }
+    .stats { flex-wrap:wrap; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Data Analyst</div>
+    <h1>Giannis Malliaris</h1>
+    <p class="pitch">I turn messy business data into clear answers. You get clean tables, dashboards people actually understand, and a short list of what to do next.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:giannismalliaris1@gmail.com">giannismalliaris1@gmail.com</a>
+      <a class="btn ghost" href="#projects">See the projects ↓</a>
+    </div>
+    <div class="tags"><span>Excel</span><span>Data cleaning</span><span>SQL</span><span>Python · pandas</span><span>Web scraping</span><span>Power BI</span><span>Greek · English</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="proof">
+    <div><b>5</b><small>end-to-end projects, from raw file to recommendation</small></div>
+    <div><b>0</b><small>formula errors: every workbook recalculated and checked</small></div>
+    <div><b>0</b><small>wrong merges when matching 2,527 customer records</small></div>
+    <div><b>3 tools</b><small>Excel, Python and SQL give the same totals</small></div>
+  </div>
+
+  <section>
+    <h2>What I can do for you</h2>
+    <div class="services">
+      <div><b>Excel dashboards</b><p>Your sales or business data in one page: KPI cards, charts and drop-down filters, with plain-English notes on what the numbers mean.</p></div>
+      <div><b>Data clean-up &amp; merging</b><p>Duplicates removed, formats fixed, several lists merged into one you can trust, with a log of every change.</p></div>
+      <div><b>Web data collection</b><p>Product, price or listing data collected automatically from websites into a clean spreadsheet you can re-run any time.</p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects: most impressive first</h2>
+
+    <article class="project">
+      <div class="shot"><img src="01-sales-dashboard/screenshots/dashboard_top.png" alt="Excel sales dashboard with KPI cards, insights and charts"></div>
+      <div class="body">
+        <div class="num">EXCEL DASHBOARD</div>
+        <h3>Sales dashboard that explains itself</h3>
+        <ul class="psr">
+          <li><span>Problem</span>An online shop's 5,137-line export: 4 date formats, 26 spellings of regions, € signs in prices, duplicates.</li>
+          <li><span>Did</span>Cleaned it step by step, then built a dashboard where two drop-downs filter everything, and the insight sentences rewrite themselves.</li>
+          <li><span>Result</span>The owner sees that 26% of sales come in Nov–Dec and 35% depend on 3 products, and knows what to do about it.</li>
+        </ul>
+        <div class="stats"><div><b>€291k</b><small>revenue analysed</small></div><div><b>26%</b><small>of sales in Nov–Dec</small></div><div><b>0</b><small>formula errors</small></div></div>
+        <div class="skills">SUMIFS · INDEX/MATCH · dynamic Top 10 · drop-down filters · charts · data cleaning</div>
+        <div class="links"><a href="01-sales-dashboard/">Case study →</a><a href="01-sales-dashboard/Sales_Dashboard_2025.xlsx">Download the Excel</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="02-customer-data-cleaning/screenshots/start_here.png" alt="Customer data clean-up: key findings page"></div>
+      <div class="body">
+        <div class="num">DATA CLEANING · PYTHON + EXCEL</div>
+        <h3>3 messy customer lists ➜ 1 you can trust</h3>
+        <ul class="psr">
+          <li><span>Problem</span>A CRM in Greek encoding, an e-shop export and a newsletter list. Nobody knew how many customers they really had.</li>
+          <li><span>Did</span>Matched people by email or phone, fixed 7 phone formats and broken emails, applied GDPR consent rules, and sent same-name cases to a human.</li>
+          <li><span>Result</span>2,527 records were really 1,344 customers, and only 48% can legally be emailed. Tested: 0 wrong merges.</li>
+        </ul>
+        <div class="stats"><div><b>2,527 ➜ 1,344</b><small>records ➜ real customers</small></div><div><b>0</b><small>wrong merges</small></div><div><b>48%</b><small>legally mailable</small></div></div>
+        <div class="skills">pandas · record matching · Greek encoding &amp; transliteration · GDPR rules · audit trail</div>
+        <div class="links"><a href="02-customer-data-cleaning/">Case study →</a><a href="02-customer-data-cleaning/Customer_Master_Clean.xlsx">Download the Excel</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="05-sql-business-questions/screenshots/sql_preview.png" alt="SQL query and result chart"></div>
+      <div class="body">
+        <div class="num">SQL</div>
+        <h3>18 business questions answered with SQL</h3>
+        <ul class="psr">
+          <li><span>Problem</span>A sales database with questions a manager actually asks: who are our best customers, do they come back, did Black Friday pay off?</li>
+          <li><span>Did</span>Wrote 18 queries, from simple totals to window functions, cohorts and customer segments.</li>
+          <li><span>Result</span>Black Friday's 25% discount brought only 18% more revenue. The totals match the Excel dashboard to the cent.</li>
+        </ul>
+        <div class="stats"><div><b>52%</b><small>customers come back</small></div><div><b>29%</b><small>of revenue from top 10%</small></div><div><b>+18%</b><small>revenue at 25% off</small></div></div>
+        <div class="skills">CTEs · window functions (LAG, RANK, NTILE) · cohort analysis · joins</div>
+        <div class="links"><a href="05-sql-business-questions/">Case study →</a><a href="05-sql-business-questions/solutions.sql">See the queries</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="03-web-scraping-analysis/screenshots/avg_price_by_category.png" alt="Chart of average book price by category"></div>
+      <div class="body">
+        <div class="num">WEB SCRAPING · PYTHON</div>
+        <h3>A whole online shop collected and checked</h3>
+        <ul class="psr">
+          <li><span>Problem</span>Can this shop's product data be trusted for pricing and merchandising decisions?</li>
+          <li><span>Did</span>Built a polite scraper that collected all 1,000 products automatically, then cleaned and analysed them.</li>
+          <li><span>Result</span>Found that 22% of products have no real category and the star ratings look fake, before anyone made decisions on them.</li>
+        </ul>
+        <div class="stats"><div><b>1,000</b><small>products collected</small></div><div><b>22%</b><small>uncategorised: found &amp; flagged</small></div><div><b>≈ 0</b><small>link between price and rating</small></div></div>
+        <div class="skills">requests · BeautifulSoup · pandas · charts · Excel summary · HTML report</div>
+        <div class="links"><a href="03-web-scraping-analysis/report.html">Read the report →</a><a href="03-web-scraping-analysis/Books_Catalogue_Analysis.xlsx">Download the Excel</a></div>
+      </div>
+    </article>
+
+    <article class="project soon">
+      <div class="shot"><img src="04-powerbi-sales-report/screenshots/star_schema.png" alt="Star schema data model diagram"></div>
+      <div class="body">
+        <div class="num">POWER BI <span class="badge">IN PROGRESS</span></div>
+        <h3>Power BI sales report</h3>
+        <ul class="psr">
+          <li><span>Plan</span>Project 01's data rebuilt as a proper data model (1 fact table + 4 lookup tables) with 17 DAX measures for trends, rankings and year-to-date.</li>
+        </ul>
+        <div class="skills">Star schema · DAX · CALCULATE · time intelligence · RANKX</div>
+        <div class="links"><a href="04-powerbi-sales-report/">See the plan →</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <div class="how">
+      <div><b>Your raw data stays untouched</b><p>Every cleaning step is logged with row counts before and after, so any number can be traced back.</p></div>
+      <div><b>Numbers are double-checked</b><p>Each workbook is recalculated and compared with an independent calculation before you get it.</p></div>
+      <div><b>A human decides the risky calls</b><p>When a rule could be wrong, like merging two people with the same name, it goes to a person, not a script.</p></div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <div><h3>Have messy data?</h3><p>Send me a sample and the question you need answered.</p></div>
+    <a class="btn" href="mailto:giannismalliaris1@gmail.com">giannismalliaris1@gmail.com</a>
+  </div>
+</main>
+
+<footer class="wrap">
+  © Giannis Malliaris · Data notes: projects 01–02 use realistic synthetic data (no real people). The scraping project uses books.toscrape.com, a public website built for scraping practice.
+</footer>
+</body>
+</html>

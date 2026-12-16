@@ -1,0 +1,45 @@
+// ===== Power BI measures for the Sales report =====
+// Create a blank table called _Measures (Home > Enter Data > OK), then add each one as New Measure.
+// Check against the Excel dashboard (project 1): Revenue 291,051 · Orders 3,466 · AOV 83.97
+
+Gross Sales = SUMX ( FactSales, FactSales[Unit Price] * FactSales[Quantity] )
+
+Revenue = SUMX ( FactSales, FactSales[Unit Price] * FactSales[Quantity] * ( 1 - FactSales[Discount %] ) )
+
+Discount Amount = [Gross Sales] - [Revenue]
+
+Avg Discount % = DIVIDE ( [Discount Amount], [Gross Sales] )
+
+Orders = DISTINCTCOUNT ( FactSales[Order ID] )
+
+Units = SUM ( FactSales[Quantity] )
+
+Customers = DISTINCTCOUNT ( FactSales[Customer ID] )
+
+AOV = DIVIDE ( [Revenue], [Orders] )
+
+// ---- time intelligence (needs DimDate marked as Date table: Table tools > Mark as date table) ----
+Revenue PM = CALCULATE ( [Revenue], DATEADD ( DimDate[Date], -1, MONTH ) )
+
+Revenue MoM % = DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )
+
+Revenue YTD = TOTALYTD ( [Revenue], DimDate[Date] )
+
+Revenue Running 3M Avg =
+AVERAGEX ( DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -3, MONTH ), CALCULATE ( [Revenue] ) )
+
+// ---- share / ranking ----
+Revenue % of Total = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( DimProduct ) ) )
+
+Product Rank = RANKX ( ALL ( DimProduct[Product] ), [Revenue],, DESC, DENSE )
+
+Weekend Revenue per Day =
+DIVIDE ( CALCULATE ( [Revenue], DimDate[Is Weekend] = TRUE () ), CALCULATE ( COUNTROWS ( DimDate ), DimDate[Is Weekend] = TRUE () ) )
+
+Weekday Revenue per Day =
+DIVIDE ( CALCULATE ( [Revenue], DimDate[Is Weekend] = FALSE () ), CALCULATE ( COUNTROWS ( DimDate ), DimDate[Is Weekend] = FALSE () ) )
+
+// ---- dynamic title (use in a Card or as a visual title via fx) ----
+Report Subtitle =
+"Region: " & IF ( ISFILTERED ( DimRegion[Region] ), CONCATENATEX ( VALUES ( DimRegion[Region] ), DimRegion[Region], ", " ), "All" )
+    & "  ·  Channel: " & IF ( ISFILTERED ( DimChannel[Channel] ), CONCATENATEX ( VALUES ( DimChannel[Channel] ), DimChannel[Channel], ", " ), "All" )

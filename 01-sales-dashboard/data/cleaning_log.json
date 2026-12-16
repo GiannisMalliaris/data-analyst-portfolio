@@ -1,0 +1,72 @@
+[
+  {
+    "step": "Load raw export",
+    "rows_before": 5137,
+    "rows_after": 5137,
+    "detail": "5,137 rows, 11 columns, all read as text",
+    "power_query_equivalent": "Data > From Text/CSV > Transform Data"
+  },
+  {
+    "step": "Trim spaces",
+    "rows_before": 5137,
+    "rows_after": 5137,
+    "detail": "1436 cells had leading/trailing spaces",
+    "power_query_equivalent": "Select all columns > Transform > Format > Trim"
+  },
+  {
+    "step": "Remove duplicate rows",
+    "rows_before": 5137,
+    "rows_after": 5017,
+    "detail": "120 exact duplicate lines removed",
+    "power_query_equivalent": "Select all columns > Home > Remove Rows > Remove Duplicates"
+  },
+  {
+    "step": "Standardise dates",
+    "rows_before": 5017,
+    "rows_after": 5017,
+    "detail": "4 date formats found {'YYYY-MM-DD': 2696, 'DD/MM/YYYY': 1593, 'DD.MM.YYYY': 576, 'DD Mon YYYY': 152}; 0 unparseable",
+    "power_query_equivalent": "Change Type > Using Locale > Date, English (Greece) \u2014 then fix the rest with a custom column"
+  },
+  {
+    "step": "Fix prices",
+    "rows_before": 5017,
+    "rows_after": 5017,
+    "detail": "1779 prices had \u20ac signs or Greek decimal commas",
+    "power_query_equivalent": "Replace Values '\u20ac' -> '' and ',' -> '.', then Change Type > Decimal Number"
+  },
+  {
+    "step": "Fix discounts",
+    "rows_before": 5017,
+    "rows_after": 5017,
+    "detail": "3502 written as '10%', the rest as 0.1 \u2014 unified to decimals",
+    "power_query_equivalent": "Add Conditional Column: if Text.EndsWith([Discount %], \"%\") then Number.From(Text.TrimEnd(...,\"%\"))/100 else Number.From(...)"
+  },
+  {
+    "step": "Fix category spelling",
+    "rows_before": 5017,
+    "rows_after": 5017,
+    "detail": "15 spellings -> 5 categories",
+    "power_query_equivalent": "Transform > Format > Capitalize Each Word"
+  },
+  {
+    "step": "Fix region names",
+    "rows_before": 5017,
+    "rows_after": 5017,
+    "detail": "26 spellings (incl. city names) -> 8 regions; 40 blanks set to 'Unknown'",
+    "power_query_equivalent": "Merge Queries with a small Region Mapping table (variant -> clean name), then expand"
+  },
+  {
+    "step": "Fill blank payment method",
+    "rows_before": 5017,
+    "rows_after": 5017,
+    "detail": "25 blanks set to 'Unknown'",
+    "power_query_equivalent": "Replace Values '' -> 'Unknown'"
+  },
+  {
+    "step": "Remove zero-quantity lines",
+    "rows_before": 5017,
+    "rows_after": 5011,
+    "detail": "6 cancelled/test lines with quantity 0 removed",
+    "power_query_equivalent": "Change Type > Whole Number, then Filter Quantity > 0"
+  }
+]
